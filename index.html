@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="陳冠豪 Jimmy Chen 個人履歷網站" />
+  <title>陳冠豪 Jimmy Chen｜履歷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20260819-0420" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="主要導覽">
+      <a class="brand" href="#top">TOP</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#awards">Awards</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero section-pad">
+      <div class="hero-copy reveal">
+        <p class="kicker">RESUME / AI · ML · FULL-STACK</p>
+        <h1>陳冠豪<br><span>Jimmy Chen</span></h1>
+        <div class="hero-links">
+          <a class="btn dark" href="mailto:Jimmy071919@gmail.com">Email</a>
+          <a class="btn" href="https://github.com/jimmy071919" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/jimmy071919" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+
+      <aside class="avatar-card reveal" aria-label="可互動 Live2D 角色">
+        <canvas id="liveAvatar" aria-label="虹色 Mao Live2D 模型"></canvas>
+      </aside>
+    </section>
+
+    <section id="about" class="section-pad about-section">
+      <div class="section-title reveal">
+        <p>01 / ABOUT</p>
+        <h2>學歷與研究方向</h2>
+      </div>
+      <div class="bento two reveal">
+        <article class="tile big">
+          <span>Education</span>
+          <h3>國立中央大學</h3>
+          <p>資訊管理研究所碩士，預計 2027 年 6 月畢業。</p>
+        </article>
+        <article class="tile accent">
+          <span>Research</span>
+          <h3>資料探勘、機器學習、AI 公平性與可解釋性</h3>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section-pad projects-section">
+      <div class="section-title reveal">
+        <p>02 / PROJECTS</p>
+        <h2>專案經歷</h2>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card primary reveal">
+          <div class="project-meta"><span>2025</span><span>LLM · Workflow · Multi-Agent</span></div>
+          <h3>Zenith，可視化 Agent 生成平台</h3>
+          <ul>
+            <li>開發結合 LLM 與 Workflow 的生成平台，解決對話式 Agent 決策不透明與學習門檻高問題。</li>
+            <li>實作雙向意圖理解機制，讓使用者以自然語言描述需求，系統自動生成可視化、可手動編輯的 Workflow。</li>
+            <li>導入 LangGraph 與 AutoGen，調度單一或 Multi-Agent 協作，並整合 A2A Protocol。</li>
+            <li>獲 2025 InnoServe AI 組第一名、鈦坦敏捷開發獎第三名、中技社獎助學金。</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-meta"><span>2025</span><span>Live2D · LLM · Electron</span></div>
+          <h3>可互動 Live2D AI 角色</h3>
+          <ul>
+            <li>整合 <a href="https://github.com/interactive-live-2d/live2d-backend" target="_blank" rel="noreferrer">live2d-backend</a> 與 <a href="https://github.com/interactive-live-2d/live2d-frontend" target="_blank" rel="noreferrer">live2d-frontend</a>，建立可互動的 Live2D 角色系統。</li>
+            <li>後端基於 Open-LLM-VTuber，支援即時語音對話、視覺感知與 Live2D avatar，並可在本機離線運行。</li>
+            <li>前端採 Electron、React 與 TypeScript，負責桌面互動介面與角色呈現。</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-meta"><span>2025</span><span>Medical AI · On-premise</span></div>
+          <h3>InsightMed，醫療入院紀錄自動稽核平台</h3>
+          <ul>
+            <li>與嘉義某醫院合作建立全端 AI 稽核系統，單份病歷審查時間從約 15 分鐘壓縮至 20 秒以內。</li>
+            <li>系統採 100% 地端部署，以符合醫療資安規範。</li>
+            <li>ClinicalBERT 經 DAPT、CRF 任務微調與 INT8 靜態量化，模型從 420MB 壓縮至 110MB；F1 Score 維持 95.9%。</li>
+            <li>MedGemma 4B 採用 LoRA 微調與 AWQ INT4 量化，VRAM 需求從約 15GB 降至約 4.5GB，推理延遲縮短至 12–18 秒。</li>
+            <li>使用 LlamaIndex 建構 RAG 知識庫，搭配 LLM-as-a-Judge、Chain-of-Thought 與 Ragas 監控輸出品質。</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-meta"><span>2023</span><span>Whisper · ORID · Meeting</span></div>
+          <h3>Meeting Assistant，AI 會議輔助系統</h3>
+          <ul>
+            <li>開發涵蓋會議前、中、後階段的 AI 輔助系統。</li>
+            <li>開發 AI 會議主持人，結合 OpenAI Whisper 進行語音轉文字與離題偵測，並提供定時休息提醒。</li>
+            <li>導入 ORID 焦點討論法與微心理安全感用詞分析模型，提供量化回饋。</li>
+            <li>自動生成 Meeting Minutes 與 PPT。</li>
+            <li>獲 2023 InnoServe 鈦坦敏捷開發獎第一名、APICTA 中華台北代表佳作。</li>
+          </ul>
+        </article>
+
+        <article class="project-card compact reveal">
+          <div class="project-meta"><span>2024</span><span>Clinical ML · EHR</span></div>
+          <h3>敗血症預測模型，醫院產學合作</h3>
+          <p>協助博士生執行計畫，為醫院建立臨床敗血症預測模型。使用 Scikit-learn 進行特徵工程、模型訓練與效能評估，並參與 EHR 資料前處理流程設計與交叉驗證作業。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" class="section-pad">
+      <div class="section-title reveal">
+        <p>03 / WORK</p>
+        <h2>工作經歷</h2>
+      </div>
+      <div class="work-list reveal">
+        <article><time>2026 / 07 / 01 — 2026 / 12 / 31</time><h3>資策會，工程師</h3></article>
+        <article><time>Excel VBA</time><h3>協助專進補習班開發巨集</h3><p>自動化成績整理、報表產生、繳費紀錄批次處理、通知單排版與多工作表資料彙整。原本約 40 分鐘的週報，自動化後約 8 分鐘完成。</p></article>
+        <article><time>LINE Messaging API · LIFF</time><h3>協助建立租屋 LINE Bot</h3><p>串接 LINE 官方帳號與後端 Webhook，功能包含常見問題回覆、繳租提醒、維修通知、物件資訊查詢、維修申請紀錄與 LIFF 表單介面。</p></article>
+      </div>
+    </section>
+
+    <section id="skills" class="section-pad skills-section">
+      <div class="section-title reveal">
+        <p>04 / SKILLS</p>
+        <h2>技術能力</h2>
+      </div>
+      <div class="skill-board reveal">
+        <div><span>Languages</span><p>Python、SQL、Java、R、MATLAB、JavaScript、HTML/CSS</p></div>
+        <div><span>AI / ML</span><p>PyTorch、Scikit-learn、Hugging Face Transformers、LangGraph、AutoGen、LlamaIndex、LangChain</p></div>
+        <div><span>Backend / Data</span><p>MySQL、MariaDB、ChromaDB、RAG、FastAPI、Django、Tableau</p></div>
+        <div><span>Infrastructure</span><p>Git、Docker、Linux、Kubernetes、GitHub Actions、Reverse Proxy</p></div>
+        <div><span>API</span><p>RESTful API、A2A Protocol、LINE Messaging API、Webhook</p></div>
+      </div>
+    </section>
+
+    <section id="awards" class="section-pad awards-section">
+      <div class="section-title reveal">
+        <p>05 / AWARDS</p>
+        <h2>獎項與證照</h2>
+      </div>
+      <div class="award-marquee reveal" aria-label="獎項列表">
+        <p><span>2025</span>InnoServe AI 組第一名</p>
+        <p><span>2025</span>InnoServe 鈦坦敏捷開發獎第三名</p>
+        <p><span>2025</span>中技社科技獎學金創意獎</p>
+        <p><span>2025</span>LINE FRESH 校園競賽全國複賽入圍</p>
+        <p><span>2024</span>教育部青年補助對象</p>
+        <p><span>2024</span>資訊人社會關懷獎學金佳作</p>
+        <p><span>2023</span>InnoServe 鈦坦敏捷開發獎第一名</p>
+        <p><span>2023</span>APICTA 中華台北代表佳作</p>
+      </div>
+      <div class="cert-list reveal">
+        <p>CCNA: Switching, Routing, and Wireless Essentials</p>
+        <p>CCNA: Introduction to Networks</p>
+        <p>Cybersecurity Essentials</p>
+        <p>Introduction to Cybersecurity</p>
+      </div>
+    </section>
+
+    <section id="contact" class="section-pad contact-section">
+      <div class="section-title reveal">
+        <p>06 / CONTACT</p>
+        <h2>聯絡</h2>
+      </div>
+      <div class="contact-panel reveal">
+        <a href="mailto:Jimmy071919@gmail.com">Jimmy071919@gmail.com</a>
+        <a href="https://www.linkedin.com/in/jimmy071919" target="_blank" rel="noreferrer">linkedin.com/in/jimmy071919</a>
+        <a href="https://github.com/jimmy071919" target="_blank" rel="noreferrer">github.com/jimmy071919</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
+  <script src="script.js?v=20260819-0420"></script>
+</body>
+</html>

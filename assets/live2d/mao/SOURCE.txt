@@ -1,0 +1,4 @@
+Niziiro Mao / Mao sample model from Live2D CubismWebSamples.
+Source: https://github.com/Live2D/CubismWebSamples/tree/develop/Samples/Resources/Mao
+Sample page: https://www.live2d.com/en/learn/sample/niziiro-mao/
+Terms: Live2D Cubism Sample Data Terms of Use.

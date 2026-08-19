@@ -1,0 +1,7 @@
+services:
+  resume-site:
+    build: .
+    container_name: jimmy-resume-site
+    restart: unless-stopped
+    ports:
+      - "4173:80"
