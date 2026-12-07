@@ -34,16 +34,33 @@ const mascotImage=document.querySelector('#mascotImage');
 const mascotMessage=document.querySelector('#mascotMessage');
 const mascotCharacter=document.querySelector('.mascot-character');
 const mascots={
-  dog:{name:'小汪',image:'assets/dog.webp',messages:['汪！歡迎來到 Jimmy 的履歷網站！','想認識 Jimmy 的作品嗎？往下看看專案經歷吧！','有興趣合作的話，歡迎透過 Email 聯絡 Jimmy！']},
-  penguin:{name:'企鵝',image:'assets/penguin.webp',messages:['嗨！我是企鵝，很高興認識你！','Jimmy 對 AI、機器學習和全端開發很有興趣喔！','看看獎項與專案，了解 Jimmy 的故事吧！']}
+  dog:{name:'小汪',image:'assets/dog.webp',messages:{
+    top:['汪！歡迎來到 Jimmy 的履歷網站！','往下滑，跟我一起認識 Jimmy 吧！'],
+    about:['Jimmy 在中央大學攻讀資訊管理碩士喔！','他關心機器學習、AI 公平性與可解釋性！'],
+    projects:['這裡有 Jimmy 的專案作品，快來看看！','從 AI Agent 到醫療 AI，每個專案都有故事！'],
+    work:['這裡可以看看 Jimmy 的工作經歷！','Jimmy 曾在資策會擔任工程師喔！'],
+    skills:['汪！這些是 Jimmy 擅長的技術！','從 Python、AI 到全端開發，都是他的技能！'],
+    awards:['來看看 Jimmy 和團隊的努力成果吧！','這裡有競賽獎項和專業證照喔！'],
+    contact:['想合作或聊聊嗎？歡迎聯絡 Jimmy！','Email、LinkedIn 和 GitHub 都可以找到他！']
+  }},
+  penguin:{name:'企鵝',image:'assets/penguin.webp',messages:{
+    top:['嗨！我是企鵝，很高興認識你！','往下滑，我帶你看看 Jimmy 的履歷！'],
+    about:['Jimmy 在中央大學研究資訊管理！','他的研究涵蓋資料探勘與可解釋 AI。'],
+    projects:['這些專案結合了 AI 和實際應用喔！','看看 Zenith、Live2D 和醫療 AI 的故事吧！'],
+    work:['來看看 Jimmy 的工作經歷吧！','Jimmy 曾在資策會擔任工程師。'],
+    skills:['這裡整理了 Jimmy 的技術工具箱！','AI、後端、資料和基礎設施都有涉獵喔！'],
+    awards:['這裡記錄了 Jimmy 和夥伴們的成就！','競賽獎項和證照都在這裡喔！'],
+    contact:['歡迎透過下面的方式聯絡 Jimmy！','想交流或合作的話，隨時打個招呼吧！']
+  }}
 };
 let mascotIndex=0;
+let mascotSection='top';
 const showMascot=()=>{
   const mascot=mascots[mascotSelect.value];
   mascotImage.src=mascot.image;
   mascotImage.alt=mascot.name;
   mascotCharacter.setAttribute('aria-label',`和${mascot.name}說話`);
-  mascotMessage.textContent=mascot.messages[mascotIndex];
+  mascotMessage.textContent=mascot.messages[mascotSection][mascotIndex];
 };
 try{
   const saved=localStorage.getItem('resume-mascot');
@@ -56,13 +73,41 @@ mascotSelect.addEventListener('change',()=>{
   try{localStorage.setItem('resume-mascot',mascotSelect.value)}catch{}
 });
 mascotCharacter.addEventListener('click',()=>{
-  mascotIndex=(mascotIndex+1)%mascots[mascotSelect.value].messages.length;
+  mascotIndex=(mascotIndex+1)%mascots[mascotSelect.value].messages[mascotSection].length;
   showMascot();
 });
+const mascotSections=[document.querySelector('#top'),...sections];
+const updateMascotSection=()=>{
+  const marker=window.innerHeight*.35;
+  let current=mascotSections[0].id;
+  mascotSections.forEach(section=>{
+    if(section.getBoundingClientRect().top<=marker) current=section.id;
+  });
+  if(window.scrollY>0 && window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2) current=mascotSections[mascotSections.length-1].id;
+  if(current!==mascotSection){
+    mascotSection=current;
+    mascotIndex=0;
+    showMascot();
+  }
+};
+let mascotScrollPending=false;
+const scheduleMascotUpdate=()=>{
+  if(mascotScrollPending) return;
+  mascotScrollPending=true;
+  requestAnimationFrame(()=>{
+    mascotScrollPending=false;
+    updateMascotSection();
+  });
+};
+addEventListener('scroll',scheduleMascotUpdate,{passive:true});
+addEventListener('resize',scheduleMascotUpdate);
+updateMascotSection();
 
 const avatarCanvas=document.querySelector('#liveAvatar');
 if(avatarCanvas && window.PIXI?.live2d?.Live2DModel){
   const app=new PIXI.Application({view:avatarCanvas,autoStart:true,transparent:true,backgroundAlpha:0});
+  app.renderer.plugins.interaction.autoPreventDefault=false;
+  avatarCanvas.style.touchAction='pan-y pinch-zoom';
   PIXI.live2d.Live2DModel.from('assets/live2d/mao/Mao.model3.json').then(model=>{
     window.__live2dReady=true;
     window.__live2dModel=model;
