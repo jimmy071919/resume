@@ -62,18 +62,23 @@ mascotCharacter.addEventListener('click',()=>{
 
 const avatarCanvas=document.querySelector('#liveAvatar');
 if(avatarCanvas && window.PIXI?.live2d?.Live2DModel){
-  const app=new PIXI.Application({view:avatarCanvas,autoStart:true,transparent:true,resizeTo:avatarCanvas,backgroundAlpha:0});
+  const app=new PIXI.Application({view:avatarCanvas,autoStart:true,transparent:true,backgroundAlpha:0});
   PIXI.live2d.Live2DModel.from('assets/live2d/mao/Mao.model3.json').then(model=>{
     window.__live2dReady=true;
     window.__live2dModel=model;
     model.anchor.set(.5,.5);
+    const modelWidth=model.width;
+    const modelHeight=model.height;
     const layoutModel=()=>{
-      const mobile=matchMedia('(max-width:760px)').matches;
-      model.scale.set(mobile?.07:.08);
-      model.position.set(avatarCanvas.clientWidth/2, avatarCanvas.clientHeight*(mobile?.48:.42));
+      const width=avatarCanvas.clientWidth;
+      const height=avatarCanvas.clientHeight;
+      if(!width || !height) return;
+      app.renderer.resize(width,height);
+      model.scale.set(Math.min(width*.95/modelWidth,height*.95/modelHeight));
+      model.position.set(width/2,height/2);
     };
     layoutModel();
-    addEventListener('resize',layoutModel);
+    new ResizeObserver(layoutModel).observe(avatarCanvas);
     app.stage.addChild(model);
     model.motion('Idle');
     const setParam=(id,value)=>model.internalModel.coreModel.setParameterValueById(id,value);
