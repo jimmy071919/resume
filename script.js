@@ -29,6 +29,37 @@ const revealObserver=new IntersectionObserver(entries=>{
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
 
+const mascotSelect=document.querySelector('#mascotSelect');
+const mascotImage=document.querySelector('#mascotImage');
+const mascotMessage=document.querySelector('#mascotMessage');
+const mascotCharacter=document.querySelector('.mascot-character');
+const mascots={
+  dog:{name:'小汪',image:'assets/dog.webp',messages:['汪！歡迎來到 Jimmy 的履歷網站！','想認識 Jimmy 的作品嗎？往下看看專案經歷吧！','有興趣合作的話，歡迎透過 Email 聯絡 Jimmy！']},
+  penguin:{name:'企鵝',image:'assets/penguin.webp',messages:['嗨！我是企鵝，很高興認識你！','Jimmy 對 AI、機器學習和全端開發很有興趣喔！','看看獎項與專案，了解 Jimmy 的故事吧！']}
+};
+let mascotIndex=0;
+const showMascot=()=>{
+  const mascot=mascots[mascotSelect.value];
+  mascotImage.src=mascot.image;
+  mascotImage.alt=mascot.name;
+  mascotCharacter.setAttribute('aria-label',`和${mascot.name}說話`);
+  mascotMessage.textContent=mascot.messages[mascotIndex];
+};
+try{
+  const saved=localStorage.getItem('resume-mascot');
+  if(Object.hasOwn(mascots,saved)) mascotSelect.value=saved;
+}catch{}
+showMascot();
+mascotSelect.addEventListener('change',()=>{
+  mascotIndex=0;
+  showMascot();
+  try{localStorage.setItem('resume-mascot',mascotSelect.value)}catch{}
+});
+mascotCharacter.addEventListener('click',()=>{
+  mascotIndex=(mascotIndex+1)%mascots[mascotSelect.value].messages.length;
+  showMascot();
+});
+
 const avatarCanvas=document.querySelector('#liveAvatar');
 if(avatarCanvas && window.PIXI?.live2d?.Live2DModel){
   const app=new PIXI.Application({view:avatarCanvas,autoStart:true,transparent:true,resizeTo:avatarCanvas,backgroundAlpha:0});
